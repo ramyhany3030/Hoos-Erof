@@ -213,6 +213,28 @@
     body:not(.printRep) .tblwrap{max-height:none;overflow:visible}
     body:not(.printRep) .sthead{break-before:page} body:not(.printRep) #sec-all{break-before:auto}
   }
+    /* ===== v5.0 🎉 حجز المؤتمر ===== */
+    #confView{max-width:760px;direction:rtl;text-align:right}
+    .cnfk{grid-template-columns:repeat(3,1fr)}
+    @media (max-width:420px){.cnfk{grid-template-columns:repeat(2,1fr)}}
+    .cnfk .kpi b{font-size:20px}
+    .mini.gold{background:var(--gold-l);color:var(--maroon);border:1px solid var(--gold)}
+    .cb{background:#faf6f0;border-radius:14px;padding:10px 12px;margin-top:8px;border-right:5px solid #cfc3c4}
+    .cb.none{border-color:var(--err)} .cb.part{border-color:#d99a1e} .cb.full{border-color:var(--ok)} .cb.cancel{opacity:.62}
+    .cb .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+    .cb .nmx{font-weight:700;color:var(--maroon);font-size:15px;line-height:1.5}
+    .cb .meta{font-size:12px;color:var(--muted);line-height:1.9}
+    .cb .meta a{color:inherit}
+    .cb .money{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:6px}
+    .cb .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+    .cb .acts .mini{padding:6px 11px;font-size:13px}
+    .cb .pays{margin-top:8px;background:#fff;border-radius:10px;padding:4px 10px}
+    .cb .pays .py{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed #e8dede;font-size:13px}
+    .cb .pays .py:last-child{border-bottom:0}
+    .cb .pays .py.vd .tx{opacity:.5;text-decoration:line-through}
+    .cb .pays small{color:var(--muted)}
+    .cbb{display:inline-block;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;flex:none}
+    .cbb.err{background:#fde8e7;color:var(--err)} .cbb.pending{background:#fff3d6;color:var(--warn)} .cbb.ok{background:#e3f4ea;color:var(--ok)}
 </style>
 </head>
 <body>
@@ -268,6 +290,7 @@
     <span class="chip btnchip hidden" id="followChip" style="background:#c9a24b;font-weight:700">📈 المتابعة</span>
     <span class="chip btnchip hidden" id="statsChip" style="background:#c9a24b;font-weight:700">📊 الإحصائيات</span>
     <span class="chip btnchip hidden" id="adminChip" style="background:#c9a24b;font-weight:700">⚙ الإعدادات</span>
+    <span class="chip btnchip hidden" id="confChip" style="background:#c9a24b;font-weight:700">🎉 المؤتمر</span>
     <span class="chip btnchip" id="pinChip" style="background:rgba(255,255,255,.14)">🔑 الرقم السري</span>
     <span class="chip btnchip" id="logoutChip" style="background:rgba(255,255,255,.14)">تغيير الحساب ⎋</span>
   </div>
@@ -348,7 +371,7 @@
     </section>
   </div>
 
-  <div class="hint" style="text-align:center;margin-top:14px">الإصدار 4.9 · <a href="#" id="hardLink" style="color:var(--maroon)">🧹 مسح كاش الصفحة وإعادة التحميل</a></div>
+  <div class="hint" style="text-align:center;margin-top:14px">الإصدار 5.0 · <a href="#" id="hardLink" style="color:var(--maroon)">🧹 مسح كاش الصفحة وإعادة التحميل</a></div>
   <div class="hint" id="srvInfo" style="text-align:center;padding-top:0;direction:ltr"></div>
 </main>
 
@@ -493,6 +516,90 @@
   <div id="stBody" class="hidden"></div>
 </main>
 <div id="printRep"></div>
+<!-- ================= 🎉 حجز المؤتمر (أدمن) ================= -->
+<main id="confView" class="hidden">
+  <section class="card">
+    <div class="row" style="align-items:center">
+      <h2 style="margin:0" id="cnfTitle">🎉 حجز المؤتمر</h2>
+      <button class="btn ghost" id="cnfBack" type="button" style="flex:.4">رجوع ←</button>
+    </div>
+    <div class="hint" id="cnfSub" style="padding-bottom:0"></div>
+    <div id="cnfMsg" class="msg hidden"></div>
+  </section>
+  <section class="card">
+    <div class="kpis cnfk" id="cnfKpis"></div>
+    <div class="hint" id="cnfKpiNote" style="padding-bottom:0"></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" id="cnfAdd" type="button">＋ حجز جديد</button>
+      <button class="btn alt" id="cnfExport" type="button">⬇ Excel</button>
+      <button class="btn alt" id="cnfRefresh" type="button" style="flex:.45">🔄</button>
+    </div>
+  </section>
+  <section class="card hidden" id="cnfForm">
+    <h2 id="cnfFormTitle">＋ حجز جديد</h2>
+    <div class="hint p0">النوع</div>
+    <select id="cnfType"><option value="طالب">طالب</option><option value="خادم">خادم</option><option value="أخرى">أخرى</option></select>
+    <div id="cnfStuBox">
+      <div class="hint p0" style="margin-top:8px">ابحث عن الطالب (بيملّي الاسم والكود)</div>
+      <input type="text" id="cnfStuSearch" placeholder="اكتب الاسم أو الكود" autocomplete="off">
+      <div id="cnfStuRes" class="lst" style="max-height:200px"></div>
+    </div>
+    <div class="hint p0" style="margin-top:8px">الاسم</div>
+    <input type="text" id="cnfName" maxlength="80" autocomplete="off">
+    <div id="cnfCodeBox">
+      <div class="hint p0" style="margin-top:8px">كود الطالب</div>
+      <div class="row"><input type="text" id="cnfCode" class="ltr" readonly placeholder="—"><button class="btn ghost" id="cnfCodeClr" type="button" style="flex:.35">مسح</button></div>
+    </div>
+    <div class="hint p0" style="margin-top:8px">التليفون</div>
+    <input type="text" id="cnfPhone" class="ltr" inputmode="tel" maxlength="20" autocomplete="off">
+    <div class="hint p0" style="margin-top:8px">ملاحظات (اختياري)</div>
+    <input type="text" id="cnfNotes" maxlength="200" autocomplete="off">
+    <div id="cnfFMsg" class="msg hidden"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="cnfFormSave" type="button">💾 حفظ الحجز</button>
+      <button class="btn ghost" id="cnfFormCancel" type="button" style="flex:.5">إلغاء</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>📋 الحجوزات (<b id="cnfCount">0</b>)</h2>
+    <input type="text" id="cnfSearch" placeholder="بحث بالاسم أو التليفون أو الكود" autocomplete="off">
+    <div class="row" style="margin-top:8px">
+      <select id="cnfFilt">
+        <option value="">كل الحالات</option>
+        <option value="none">لم يدفع</option>
+        <option value="part">دفع جزء</option>
+        <option value="full">دفع كامل</option>
+        <option value="cancel">ملغي</option>
+      </select>
+      <select id="cnfFiltType">
+        <option value="">كل الأنواع</option>
+        <option value="طالب">طلاب</option>
+        <option value="خادم">خدام</option>
+        <option value="أخرى">أخرى</option>
+      </select>
+    </div>
+    <div id="cnfList"></div>
+  </section>
+</main>
+<div id="cnfPayModal" class="block hidden" style="background:rgba(43,34,36,.55)">
+  <div class="box" style="width:100%">
+    <h2>💰 تسجيل دفعة</h2>
+    <div class="hint" id="cnfPayWho" style="padding-top:0"></div>
+    <div class="hint p0">القسط</div>
+    <select id="cnfPayLabel"></select>
+    <div class="hint p0" style="margin-top:8px">المبلغ (جنيه)</div>
+    <input type="number" id="cnfPayAmt" class="ltr" inputmode="decimal" min="0" step="any">
+    <div class="hint p0" style="margin-top:8px">تاريخ الاستلام</div>
+    <input type="date" id="cnfPayDate" class="ltr">
+    <div class="hint p0" style="margin-top:8px">ملاحظات (اختياري)</div>
+    <input type="text" id="cnfPayNotes" maxlength="120" autocomplete="off">
+    <div id="cnfPayMsg" class="msg err hidden"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="cnfPaySave" type="button">💾 تسجيل</button>
+      <button class="btn ghost" id="cnfPayCancel" type="button" style="flex:.6">إلغاء</button>
+    </div>
+  </div>
+</div>
 <!-- ================= صفحة الأدمن ================= -->
 <main id="adminView" class="hidden">
   <section class="card">
@@ -557,7 +664,7 @@
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
   var API_URL = (window.API_URL || '').trim();
-  var NEED_SERVER = '4.9';                           // أقل نسخة خادم تعمل مع هذه الصفحة (3.9 = تنبيه التكرار + حذفه للأدمن)
+  var NEED_SERVER = '5.0';                           // أقل نسخة خادم تعمل مع هذه الصفحة (3.9 = تنبيه التكرار + حذفه للأدمن)
   function urlTag() { var m = API_URL.match(/\/s\/([^\/]+)\/exec/); var id = m ? m[1] : API_URL; return id.length > 14 ? id.slice(0, 6) + '…' + id.slice(-8) : id; }
   function verLess(a, b) {
     var x = String(a || '0').split('.').map(Number), y = String(b || '0').split('.').map(Number);
@@ -719,6 +826,7 @@
     show($('adminChip'), S.isAdmin);
     show($('followChip'), S.isAdmin);
     show($('statsChip'), S.isSuper);
+    show($('confChip'), S.isAdmin);
   }
   function setCount(n) { $('countChip').textContent = n; }
   function updateQueueChip() {
@@ -917,7 +1025,7 @@
     var pend = ITEMS.filter(function (i) { return i.state === 'pending' || i.state === 'sending'; }).length;
     if (pend && !confirm('يوجد ' + pend + ' تسجيل لم يُرفع بعد. هل تريد تغيير الحساب؟ (سيتم رفعها عند الدخول مرة أخرى)')) return;
     stopScan(); clearAuth(); clearData(); MINE = []; renderLog(); resetCard(); hideBar();
-    show($('reportView'), false); show($('adminView'), false); show($('followView'), false); show($('statsView'), false); show($('mainView'), true);
+    show($('reportView'), false); show($('adminView'), false); show($('followView'), false); show($('statsView'), false); show($('confView'), false); show($('mainView'), true);
     showLogin('');
   });
   $('autoSave').checked = (function () { try { return localStorage.getItem('autoSave') !== '0'; } catch (e) { return true; } })();
@@ -1272,7 +1380,7 @@
 
   function openReport() {
     stopScan();
-    show($('mainView'), false); show($('adminView'), false); show($('followView'), false); show($('statsView'), false); show($('reportView'), true);
+    show($('mainView'), false); show($('adminView'), false); show($('followView'), false); show($('statsView'), false); show($('confView'), false); show($('reportView'), true);
     show($('repFilter'), S.isAdmin);
     $('repMode').value = 'today'; syncRepMode();
     loadReport();
@@ -1522,7 +1630,7 @@
 
   function openAdmin() {
     stopScan();
-    show($('mainView'), false); show($('reportView'), false); show($('followView'), false); show($('statsView'), false); show($('adminView'), true);
+    show($('mainView'), false); show($('reportView'), false); show($('followView'), false); show($('statsView'), false); show($('confView'), false); show($('adminView'), true);
     adminMsg('warn', 'جاري تحميل الإعدادات...');
     api('adminGet').then(function (r) {
       if (!r || !r.ok) { adminMsg('err', r ? r.message : 'خطأ'); return; }
@@ -1749,7 +1857,7 @@
   function apiErr(r) { return r ? (r.code === 'BAD_ACTION' ? 'الخادم قديم: الصق Code.gs الجديد ثم Deploy ← New version.' : r.message) : 'خطأ'; }
   function openFollow() {
     stopScan();
-    show($('mainView'), false); show($('reportView'), false); show($('adminView'), false); show($('statsView'), false); show($('followView'), true);
+    show($('mainView'), false); show($('reportView'), false); show($('adminView'), false); show($('statsView'), false); show($('confView'), false); show($('followView'), true);
     $('fwSub').textContent = 'الفصل الدراسي: ' + (D.semName || D.semester) + ' · النسب محسوبة حسب جدول الأربعاء والخميس والجمعة.';
     window.scrollTo(0, 0);
   }
@@ -1950,7 +2058,7 @@
 
   function openStats(toAlerts) {
     stopScan();
-    show($('mainView'), false); show($('reportView'), false); show($('adminView'), false); show($('followView'), false); show($('statsView'), true);
+    show($('mainView'), false); show($('reportView'), false); show($('adminView'), false); show($('followView'), false); show($('confView'), false); show($('statsView'), true);
     window.scrollTo(0, 0);
     if (!ST) { syncPreset(); loadStats(true, toAlerts); }
     else if (toAlerts && $('sec-alr')) $('sec-alr').scrollIntoView();
@@ -2655,6 +2763,254 @@
     }).catch(function (e) { b.disabled = false; holMsg('err', errText(e)); });
   });
 
+  /* ================= 🎉 حجز المؤتمر (v5.0) — أدمن فقط ================= */
+  var CNF = { list: [], conf: { name: '', price: 500, inst: [], labels: [] }, edit: null, pay: null, open: {}, loaded: false };
+  function cnfMsg(type, text) { boxMsg('cnfMsg', type, text); }
+  function cnfN(n) { n = Math.round((Number(n) || 0) * 100) / 100; return n.toLocaleString('en-US'); }
+  function cnfState(b) { if (b.status === 'ملغي') return 'cancel'; if (b.paid <= 0) return 'none'; return b.paid + 0.001 >= CNF.conf.price ? 'full' : 'part'; }
+  function cnfDue(b) { return Math.max(0, Math.round((CNF.conf.price - b.paid) * 100) / 100); }
+  function cnfOpen() {
+    stopScan();
+    ['mainView', 'reportView', 'adminView', 'followView', 'statsView'].forEach(function (id) { show($(id), false); });
+    show($('confView'), true); window.scrollTo(0, 0);
+    cnfLoad();
+  }
+  function cnfClose() { show($('confView'), false); show($('mainView'), true); }
+  function cnfLoad() {
+    cnfMsg('warn', 'جاري تحميل الحجوزات...');
+    return api('confList').then(function (r) {
+      if (!r || !r.ok) {
+        if (r && AUTH_CODES.indexOf(r.code) > -1) { cnfClose(); showLogin(r.message, r.code); return; }
+        cnfMsg('err', apiErr(r)); return;
+      }
+      cnfMsg('', ''); setSrvInfo(r.ver);
+      CNF.list = r.bookings; CNF.conf = r.conf; CNF.loaded = true;
+      cnfRender();
+    }).catch(function (e) { cnfMsg('err', errText(e)); });
+  }
+  function cnfRender() {
+    var c = CNF.conf, act = CNF.list.filter(function (b) { return b.status !== 'ملغي'; });
+    $('cnfTitle').textContent = '🎉 ' + (c.name || 'حجز المؤتمر');
+    $('cnfSub').textContent = bd('السعر ' + cnfN(c.price) + ' جنيه · الأقساط: ' + c.inst.map(cnfN).join(' + ') + ' · الحجز بيتسجل من الأدمن، والخدام (من غير كود) يتحجزوا برضه.');
+    var n = { none: 0, part: 0, full: 0 }, due = 0, byType = {}, collectedAll = 0, collectedCancel = 0;
+    CNF.list.forEach(function (b) { collectedAll += b.paid; if (b.status === 'ملغي') collectedCancel += b.paid; });
+    act.forEach(function (b) { n[cnfState(b)]++; due += cnfDue(b); byType[b.type] = (byType[b.type] || 0) + 1; });
+    $('cnfKpis').innerHTML = kpi('الحجوزات', act.length, '') + kpi('دفع كامل', n.full, 'g') + kpi('دفع جزء', n.part, 'y') + kpi('لم يدفع', n.none, 'r') +
+      kpi('المحصّل', cnfN(collectedAll) + ' ج', 'g') + kpi('المتبقي', cnfN(due) + ' ج', due ? 'r' : 'g');
+    var note = CONF_TYPES.filter(function (t) { return byType[t]; }).map(function (t) { return t + ': ' + byType[t]; }).join(' · ');
+    var cc = CNF.list.length - act.length;
+    $('cnfKpiNote').textContent = bd((note ? 'الحجوزات حسب النوع: ' + note + '. ' : '') + (cc ? cc + ' حجز ملغي' + (collectedCancel ? ' (محصّل منهم ' + cnfN(collectedCancel) + ' ج، والمبلغ ده داخل في «المحصّل»)' : '') + '. ' : '') + 'المحصّل = كل الدفعات غير الملغاة. المتبقي = للحجوزات الفعّالة بس.');
+    cnfRenderList();
+  }
+  var CONF_TYPES = ['طالب', 'خادم', 'أخرى'];
+  function cnfRenderList() {
+    var q = norm($('cnfSearch').value), toks = q ? q.split(' ') : [], fs = $('cnfFilt').value, ft = $('cnfFiltType').value;
+    var rows = CNF.list.filter(function (b) {
+      if (fs && cnfState(b) !== fs) return false;
+      if (ft && b.type !== ft) return false;
+      var hay = norm(b.name + ' ' + b.code + ' ' + b.phone + ' ' + b.id);
+      return toks.every(function (k) { return hay.indexOf(k) > -1; });
+    }).sort(function (a, b) { return b.row - a.row; });
+    $('cnfCount').textContent = rows.length;
+    var box = $('cnfList'); box.innerHTML = '';
+    if (!rows.length) { box.appendChild(el('div', 'hint', CNF.list.length ? 'لا توجد نتائج بهذه التصفية.' : 'لسه مفيش حجوزات. اضغط «＋ حجز جديد».')); return; }
+    var frag = document.createDocumentFragment();
+    rows.forEach(function (b) { frag.appendChild(cnfCard(b)); });
+    box.appendChild(frag);
+  }
+  var CNF_BADGE = { none: ['err', 'لم يدفع'], part: ['pending', 'دفع جزء'], full: ['ok', 'دفع كامل'], cancel: ['err', 'ملغي'] };
+  function cnfCard(b) {
+    var st = cnfState(b), card = el('div', 'cb ' + st);
+    var hd = el('div', 'hd'), left = el('div', '');
+    left.appendChild(el('div', 'nmx', b.name));
+    var meta = el('div', 'meta');
+    meta.appendChild(document.createTextNode(b.type + (b.code ? ' · ' : '')));
+    if (b.code) meta.appendChild(el('span', 'num', b.code));
+    var s = b.code ? D.map[b.code] : null;
+    if (s && s[2]) meta.appendChild(document.createTextNode(' · ' + s[3] + ' / ' + s[4]));
+    if (b.phone) { meta.appendChild(document.createElement('br')); var a = el('a', 'num', b.phone); a.href = 'tel:' + b.phone.replace(/[^\d+]/g, ''); meta.appendChild(a); }
+    if (b.notes) { meta.appendChild(document.createElement('br')); meta.appendChild(document.createTextNode('📝 ' + b.notes)); }
+    meta.appendChild(document.createElement('br'));
+    meta.appendChild(document.createTextNode(b.id + ' · ' + (b.at || '') + (b.by ? ' · ' + b.by : '')));
+    left.appendChild(meta); hd.appendChild(left);
+    hd.appendChild(el('span', 'cbb ' + CNF_BADGE[st][0], CNF_BADGE[st][1]));
+    card.appendChild(hd);
+    var price = CNF.conf.price, pct = Math.min(100, Math.round(b.paid * 100 / price));
+    var meter = el('div', 'meter'), fill = el('i'); fill.style.width = pct + '%'; fill.style.background = st === 'full' ? 'var(--ok)' : (st === 'part' ? 'var(--warn)' : 'var(--err)'); meter.appendChild(fill);
+    card.appendChild(meter);
+    var money = el('div', 'money');
+    money.appendChild(el('span', 'num', 'مدفوع ' + cnfN(b.paid) + ' من ' + cnfN(price)));
+    money.appendChild(el('span', 'num', st === 'cancel' ? 'ملغي' : (cnfDue(b) ? 'متبقي ' + cnfN(cnfDue(b)) : '✔ مسدّد')));
+    card.appendChild(money);
+    var acts = el('div', 'acts');
+    function btn(cls, txt, fn) { var x = el('button', 'mini ' + cls, txt); x.type = 'button'; x.addEventListener('click', fn); acts.appendChild(x); return x; }
+    if (b.status !== 'ملغي') btn('gold', '💰 دفعة', function () { cnfPayOpen(b); });
+    btn('', '🧾 الدفعات (' + b.pays.length + ')', function () { CNF.open[b.id] = !CNF.open[b.id]; cnfRenderList(); });
+    btn('', '✏ تعديل', function () { cnfFormOpen(b); });
+    if (b.status !== 'ملغي') btn('red', '✖ إلغاء الحجز', function () { cnfSetStatus(b, 'ملغي'); });
+    else btn('green', '↩ إعادة تفعيل', function () { cnfSetStatus(b, 'محجوز'); });
+    card.appendChild(acts);
+    if (CNF.open[b.id]) {
+      var pays = el('div', 'pays');
+      if (!b.pays.length) pays.appendChild(el('div', 'hint', 'لا توجد دفعات.'));
+      b.pays.slice().reverse().forEach(function (p) {
+        var row = el('div', 'py' + (p.void ? ' vd' : '')), tx = el('span', 'tx');
+        tx.appendChild(document.createTextNode(p.label + ' · '));
+        tx.appendChild(el('b', 'num', cnfN(p.amount) + ' ج'));
+        tx.appendChild(document.createTextNode(' · ' + fd(p.date)));
+        var sm = el('small', '', (p.by ? ' · ' + p.by : '') + (p.notes ? ' · ' + p.notes : '') + (p.void ? ' · ملغاة بواسطة ' + p.vBy : '')); tx.appendChild(sm);
+        row.appendChild(tx);
+        if (!p.void) { var x = el('button', 'mini red', 'إلغاء'); x.type = 'button'; x.addEventListener('click', function () { cnfPayVoid(p); }); row.appendChild(x); }
+        pays.appendChild(row);
+      });
+      card.appendChild(pays);
+    }
+    return card;
+  }
+  /* ---------- نموذج الحجز ---------- */
+  function cnfFMsg(type, t) { boxMsg('cnfFMsg', type, t); }
+  function cnfSyncType() {
+    var stu = $('cnfType').value === 'طالب';
+    show($('cnfStuBox'), stu); show($('cnfCodeBox'), stu);
+    if (!stu) $('cnfCode').value = '';
+  }
+  function cnfFormOpen(b) {
+    CNF.edit = b || null;
+    $('cnfFormTitle').textContent = b ? ('✏ تعديل حجز ' + b.name) : '＋ حجز جديد';
+    $('cnfType').value = b ? b.type : 'طالب'; cnfSyncType();
+    $('cnfName').value = b ? b.name : ''; $('cnfCode').value = b ? b.code : '';
+    $('cnfPhone').value = b ? b.phone : ''; $('cnfNotes').value = b ? b.notes : '';
+    $('cnfStuSearch').value = ''; $('cnfStuRes').innerHTML = ''; cnfFMsg('', '');
+    show($('cnfForm'), true); $('cnfForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () { try { (b ? $('cnfName') : $('cnfStuSearch')).focus(); } catch (e) {} }, 300);
+  }
+  function cnfFormClose() { CNF.edit = null; show($('cnfForm'), false); }
+  function cnfPickStudent(s) {
+    $('cnfName').value = s[1]; $('cnfCode').value = s[0];
+    $('cnfStuSearch').value = ''; $('cnfStuRes').innerHTML = '';
+    var dup = CNF.list.filter(function (b) { return b.status !== 'ملغي' && b.code === s[0] && (!CNF.edit || b.id !== CNF.edit.id); })[0];
+    cnfFMsg(dup ? 'warn' : '', dup ? 'تنبيه: الطالب ده عنده حجز بالفعل (' + dup.id + ').' : '');
+  }
+  function cnfFormSave(force) {
+    var type = $('cnfType').value, name = $('cnfName').value.trim();
+    if (name.length < 2) { cnfFMsg('err', 'اكتب الاسم.'); return; }
+    var b = $('cnfFormSave'); b.disabled = true; b.innerHTML = 'جاري الحفظ<span class="spin"></span>';
+    api('confSave', { b: { id: CNF.edit ? CNF.edit.id : '', type: type, name: name, code: type === 'طالب' ? $('cnfCode').value : '', phone: $('cnfPhone').value,
+        notes: $('cnfNotes').value, status: CNF.edit ? CNF.edit.status : 'محجوز', force: !!force } }).then(function (r) {
+      b.disabled = false; b.textContent = '💾 حفظ الحجز';
+      if (!r || !r.ok) {
+        if (r && AUTH_CODES.indexOf(r.code) > -1) { cnfClose(); showLogin(r.message, r.code); return; }
+        if (r && r.code === 'DUP_PHONE') { if (confirm(r.message + '\nتسجيل الحجز برضه؟')) cnfFormSave(true); return; }
+        cnfFMsg('err', apiErr(r)); return;
+      }
+      toast('✔ ' + r.message, 'ok'); cnfFormClose(); cnfLoad();
+    }).catch(function (e) { b.disabled = false; b.textContent = '💾 حفظ الحجز'; cnfFMsg('err', errText(e)); });
+  }
+  function cnfSetStatus(bk, status) {
+    var q = status === 'ملغي'
+      ? 'إلغاء حجز «' + bk.name + '»؟' + (bk.paid > 0 ? '\nمدفوع منه ' + cnfN(bk.paid) + ' جنيه هيفضل مسجل في الدفعات (القسط الأول غير مسترد).' : '')
+      : 'إعادة تفعيل حجز «' + bk.name + '»؟';
+    if (!confirm(q)) return;
+    api('confSave', { b: { id: bk.id, type: bk.type, name: bk.name, code: bk.code, phone: bk.phone, notes: bk.notes, status: status, force: true } }).then(function (r) {
+      if (!r || !r.ok) { cnfMsg('err', apiErr(r)); window.scrollTo(0, 0); return; }
+      toast('✔ ' + r.message, 'ok'); cnfLoad();
+    }).catch(function (e) { cnfMsg('err', errText(e)); });
+  }
+  /* ---------- الدفعات ---------- */
+  function cnfPayErr(t) { boxMsg('cnfPayMsg', 'err', t); }
+  function cnfPayFill() {
+    var i = $('cnfPayLabel').selectedIndex, inst = CNF.conf.inst[i], due = cnfDue(CNF.pay);
+    $('cnfPayAmt').value = (inst ? Math.min(inst, due) : due) || '';
+  }
+  function cnfPayOpen(bk) {
+    CNF.pay = bk;
+    $('cnfPayWho').textContent = bd(bk.name + ' · المطلوب ' + cnfN(CNF.conf.price) + ' · مدفوع ' + cnfN(bk.paid) + ' · متبقي ' + cnfN(cnfDue(bk)));
+    var sel = $('cnfPayLabel'), labels = CNF.conf.labels.concat(['دفعة أخرى']); sel.innerHTML = '';
+    labels.forEach(function (l, i) { var o = document.createElement('option'); o.value = l; o.textContent = l + (CNF.conf.inst[i] ? ' (' + cnfN(CNF.conf.inst[i]) + ')' : ''); sel.appendChild(o); });
+    var used = {}; bk.pays.forEach(function (p) { if (!p.void) used[p.label] = true; });
+    var idx = labels.length - 1;
+    for (var i = 0; i < CNF.conf.labels.length; i++) { if (!used[CNF.conf.labels[i]]) { idx = i; break; } }
+    sel.selectedIndex = idx; cnfPayFill();
+    $('cnfPayDate').value = ymdOf(new Date()); $('cnfPayDate').max = ymdOf(new Date());
+    $('cnfPayNotes').value = ''; cnfPayErr('');
+    show($('cnfPayModal'), true); setTimeout(function () { try { $('cnfPayAmt').focus(); } catch (e) {} }, 100);
+  }
+  function cnfPaySave(force) {
+    var amt = parseFloat(String($('cnfPayAmt').value).replace(',', '.'));
+    if (!(amt > 0)) { cnfPayErr('اكتب مبلغ صحيح.'); return; }
+    var b = $('cnfPaySave'); b.disabled = true; b.innerHTML = 'جاري الحفظ<span class="spin"></span>';
+    api('confPay', { p: { bid: CNF.pay.id, amount: amt, label: $('cnfPayLabel').value, date: $('cnfPayDate').value, notes: $('cnfPayNotes').value, force: !!force } }).then(function (r) {
+      b.disabled = false; b.textContent = '💾 تسجيل';
+      if (!r || !r.ok) {
+        if (r && AUTH_CODES.indexOf(r.code) > -1) { show($('cnfPayModal'), false); cnfClose(); showLogin(r.message, r.code); return; }
+        if (r && r.code === 'OVERPAY') { if (confirm(r.message + '\nتسجيلها برضه؟')) cnfPaySave(true); return; }
+        cnfPayErr(apiErr(r)); return;
+      }
+      show($('cnfPayModal'), false); toast('✔ ' + r.message, 'ok'); cnfLoad();
+    }).catch(function (e) { b.disabled = false; b.textContent = '💾 تسجيل'; cnfPayErr(errText(e)); });
+  }
+  function cnfPayVoid(p) {
+    if (!confirm('إلغاء دفعة ' + cnfN(p.amount) + ' جنيه (' + p.label + ')؟ هتفضل ظاهرة في الشيت بعلامة «ملغاة» ومش هتتحسب.')) return;
+    api('confPayVoid', { id: p.id }).then(function (r) {
+      if (!r || !r.ok) { cnfMsg('err', apiErr(r)); window.scrollTo(0, 0); return; }
+      toast('✔ ' + r.message, 'ok'); cnfLoad();
+    }).catch(function (e) { cnfMsg('err', errText(e)); });
+  }
+  /* ---------- تصدير Excel ---------- */
+  function cnfExport() {
+    if (!CNF.loaded) return;
+    var price = CNF.conf.price, STL = { none: 'لم يدفع', part: 'دفع جزء', full: 'دفع كامل', cancel: 'ملغي' };
+    var rows = [['رقم الحجز', 'تاريخ الحجز', 'الاسم', 'النوع', 'الكود', 'التليفون', 'حالة الحجز', 'المطلوب', 'المدفوع', 'المتبقي', 'حالة الدفع', 'ملاحظات', 'سجّله']];
+    var pays = [['رقم الدفعة', 'رقم الحجز', 'الاسم', 'تاريخ الاستلام', 'المبلغ', 'القسط', 'استلمها', 'ملاحظات', 'ملغاة']];
+    CNF.list.slice().sort(function (a, b) { return a.row - b.row; }).forEach(function (b) {
+      rows.push([b.id, b.at, b.name, b.type, b.code, b.phone, b.status, price, b.paid, b.status === 'ملغي' ? 0 : cnfDue(b), STL[cnfState(b)], b.notes, b.by]);
+      b.pays.forEach(function (p) { pays.push([p.id, b.id, b.name, p.date, p.amount, p.label, p.by, p.notes, p.void ? 'نعم' : '']); });
+    });
+    var act = CNF.list.filter(function (b) { return b.status !== 'ملغي'; }), sum = [['البند', 'العدد / المبلغ']];
+    sum.push(['الحجوزات الفعّالة', act.length]);
+    ['full', 'part', 'none'].forEach(function (k) { sum.push([STL[k], act.filter(function (b) { return cnfState(b) === k; }).length]); });
+    CONF_TYPES.forEach(function (t) { sum.push(['حجوزات ' + t, act.filter(function (b) { return b.type === t; }).length]); });
+    sum.push(['حجوزات ملغية', CNF.list.length - act.length]);
+    sum.push(['إجمالي المحصّل', CNF.list.reduce(function (n, b) { return n + b.paid; }, 0)]);
+    sum.push(['إجمالي المتبقي (الفعّالة)', act.reduce(function (n, b) { return n + cnfDue(b); }, 0)]);
+    downloadBlob('conference_' + ymdOf(new Date()) + '.xlsx', makeXlsx([
+      { name: 'الحجوزات', rows: rows, widths: [10, 17, 28, 9, 14, 15, 11, 9, 9, 9, 11, 30, 26] },
+      { name: 'الدفعات', rows: pays, widths: [10, 10, 28, 13, 9, 14, 26, 30, 8] },
+      { name: 'الملخص', rows: sum, widths: [28, 14] }
+    ]));
+    toast('✔ تم تنزيل ملف Excel', 'ok');
+  }
+  /* ---------- ربط الأحداث ---------- */
+  $('confChip').addEventListener('click', cnfOpen);
+  $('cnfBack').addEventListener('click', cnfClose);
+  $('cnfRefresh').addEventListener('click', cnfLoad);
+  $('cnfAdd').addEventListener('click', function () { cnfFormOpen(null); });
+  $('cnfExport').addEventListener('click', cnfExport);
+  $('cnfType').addEventListener('change', cnfSyncType);
+  $('cnfFormCancel').addEventListener('click', cnfFormClose);
+  $('cnfFormSave').addEventListener('click', function () { cnfFormSave(false); });
+  $('cnfCodeClr').addEventListener('click', function () { $('cnfCode').value = ''; });
+  $('cnfSearch').addEventListener('input', cnfRenderList);
+  $('cnfFilt').addEventListener('change', cnfRenderList);
+  $('cnfFiltType').addEventListener('change', cnfRenderList);
+  $('cnfPayLabel').addEventListener('change', cnfPayFill);
+  $('cnfPaySave').addEventListener('click', function () { cnfPaySave(false); });
+  $('cnfPayCancel').addEventListener('click', function () { show($('cnfPayModal'), false); });
+  $('cnfPayAmt').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('cnfPaySave').click(); });
+  $('cnfStuSearch').addEventListener('input', function () {
+    var box = $('cnfStuRes'); box.innerHTML = '';
+    var q = norm(this.value); if (q.length < 2) return;
+    var toks = q.split(' '), n = 0;
+    for (var i = 0; i < D.students.length && n < 15; i++) {
+      if (!toks.every(function (k) { return D.search[i].indexOf(k) > -1; })) continue;
+      n++;
+      var s = D.students[i], d = el('div', 'it'), nm2 = el('span', 'nm', s[1]);
+      nm2.addEventListener('click', (function (st) { return function () { cnfPickStudent(st); }; })(s));
+      d.appendChild(nm2); d.appendChild(el('small', '', s[0] + (s[2] ? ' · ' + s[3] + ' / ' + s[4] : ' · غير مسجل بالفصل')));
+      box.appendChild(d);
+    }
+    if (!n) box.appendChild(el('div', 'hint', 'لا توجد نتائج. لو الطالب جديد اكتب اسمه يدوي (من غير كود).'));
+  });
   /* ---------- boot ---------- */
   loadSaved();
   loadQueue(); loadMine(); updateQueueChip(); renderLog();      // الطابور وسجلات اليوم المحفوظة تُحمَّل فورًا قبل أي مسح جديد
