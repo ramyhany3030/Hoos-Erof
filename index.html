@@ -235,6 +235,87 @@
     .cb .pays small{color:var(--muted)}
     .cbb{display:inline-block;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;flex:none}
     .cbb.err{background:#fde8e7;color:var(--err)} .cbb.pending{background:#fff3d6;color:var(--warn)} .cbb.ok{background:#e3f4ea;color:var(--ok)}
+    /* ===== v5.1 القائمة الجانبية + تحسين الشكل العام ===== */
+    :root{--sbw:250px;--tbh:54px}
+    .side{position:fixed;top:0;bottom:0;right:0;width:var(--sbw);z-index:8;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--maroon) 0%,var(--maroon-d) 100%);color:#fff;overflow-y:auto;border-left:4px solid var(--gold);box-shadow:-4px 0 18px rgba(90,22,32,.22);transition:transform .25s ease}
+    .sb-brand{text-align:center;padding:18px 14px 12px;border-bottom:1px solid rgba(255,255,255,.15)}
+    .sb-brand .hlogo{width:68px;height:68px;margin:0 auto 8px}
+    .sb-brand h1{margin:0;font-size:16px;line-height:1.5}
+    .sb-brand p{margin:2px 0 0;font-size:12px;opacity:.85}
+    .sb-user{padding:9px 14px;font-size:12px;text-align:center;word-break:break-all;border-bottom:1px solid rgba(255,255,255,.12)}
+    .sb-user span{display:block;direction:ltr;unicode-bidi:isolate;opacity:.92}
+    .sb-user small{display:inline-block;margin-top:3px;background:rgba(201,162,75,.25);color:#f6e3ac;border-radius:99px;padding:1px 10px;font-weight:700}
+    .sb-nav{padding:6px 10px 20px;display:flex;flex-direction:column;gap:3px}
+    .sb-grp{font-size:11px;color:var(--gold);letter-spacing:.4px;padding:13px 10px 4px;font-weight:700}
+    .nv{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:transparent;color:#fff;border:0;border-radius:10px;padding:11px 12px;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+    .nv i{font-style:normal;width:22px;text-align:center;font-size:17px;flex:none}
+    .nv:hover{background:rgba(255,255,255,.12)}
+    .nv:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+    .nv.on{background:var(--gold);color:var(--maroon-d)}
+    .nv .badge{margin-inline-start:auto}
+    .nv.act{font-weight:500;opacity:.92}
+    .topbar{position:sticky;top:0;z-index:7;height:var(--tbh);display:flex;align-items:center;gap:10px;padding:0 12px;background:#fff;border-bottom:3px solid var(--gold);box-shadow:0 2px 8px rgba(90,22,32,.08)}
+    .tb-menu{display:none;flex:none;width:40px;height:40px;padding:0;font-size:20px;line-height:1;background:var(--maroon);color:#fff;border-radius:10px}
+    .tb-title{flex:1;min-width:0;font-weight:800;color:var(--maroon);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tb-chips{display:flex;gap:6px;align-items:center;flex:none}
+    .topbar .chip{background:var(--gold-l);border:1px solid #ead9a8;color:var(--maroon);padding:3px 10px;border-radius:99px;font-size:12px;white-space:nowrap}
+    .navov{display:none;position:fixed;inset:0;background:rgba(43,34,36,.5);z-index:39}
+    @media (min-width:960px){body{padding-right:var(--sbw)}}
+    @media (max-width:959px){
+      .side{transform:translateX(100%);width:min(290px,86vw)}
+      .side.open{transform:none;z-index:40}
+      .navov.show{display:block}
+      .tb-menu{display:block}
+    }
+    @media (max-width:560px){.topbar .lbl{display:none}.tb-title{font-size:15px}}
+    main{margin:10px auto 0}
+    #mainView{max-width:620px}
+    #reportView,#followView,#adminView{max-width:940px}
+    #confView{max-width:980px}
+    .dupbar{top:var(--tbh)}
+    .stnav{top:var(--tbh)}
+    .sthead,.card[id]{scroll-margin-top:calc(var(--tbh) + 58px)}
+    button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+    @media (min-width:1200px){
+      #mainView{max-width:1060px}
+      #scanWrap{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
+    }
+    @media (min-width:1100px){
+      #repModules,#cnfList{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}
+      #cnfList .hint{grid-column:1/-1}
+    }
+    /* أقسام قابلة للطي */
+    .collh{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;user-select:none}
+    .collh::after{content:'▾';font-size:15px;color:var(--muted);transition:transform .2s}
+    .card.collapsed>.collb{display:none}
+    .card.collapsed>.collh{margin-bottom:0}
+    .card.collapsed>.collh::after{transform:rotate(90deg)}
+    /* مصفوفة الصلاحيات */
+    .mxwrap{overflow-x:auto;border:1px solid #efe3e3;border-radius:12px;background:#fff}
+    .mxt{border-collapse:separate;border-spacing:0;width:100%;min-width:780px;font-size:13px}
+    .mxt th{background:var(--maroon);color:#fff;padding:8px 5px;font-weight:600;text-align:center;vertical-align:bottom;line-height:1.35;font-size:12px}
+    .mxt th i{display:block;font-style:normal;font-size:17px}
+    .mxt td{padding:8px 5px;border-bottom:1px solid #f0e8e8;text-align:center}
+    .mxt th:first-child,.mxt td:first-child{position:sticky;right:0;z-index:2;text-align:right;min-width:178px;background:#fff;border-left:1px solid #f0e8e8}
+    .mxt th:first-child{background:var(--maroon-d);z-index:3}
+    .mxt tr.off td{opacity:.5}
+    .mxt td.on{background:#f1f9f4}
+    .mxt td.on.lk{background:#e6efe9}
+    .mxt input[type=checkbox]{width:20px;height:20px;accent-color:var(--maroon);cursor:pointer}
+    .mxt input[type=checkbox]:disabled{cursor:not-allowed;opacity:.75}
+    .mxt .mu b{display:block;color:var(--maroon);font-size:13.5px}
+    .mxt .mu small{display:block;color:var(--muted);direction:ltr;unicode-bidi:isolate;text-align:right;font-size:11px}
+    .mxt .tg{display:inline-block;font-size:10.5px;padding:1px 8px;border-radius:99px;margin:2px 0 0 4px;background:#f1ecec;color:var(--muted);font-weight:600}
+    .mxt .tg.s{background:#fff3d6;color:var(--warn)} .mxt .tg.a{background:#e8eefc;color:#2a4fa8} .mxt .tg.c{background:#efe7fb;color:#5b3a99} .mxt .tg.x{background:#fde8e7;color:var(--err)}
+    .mxt select{font-size:12px;padding:5px 6px;border-radius:8px;min-width:112px}
+    .mxt tfoot td{background:var(--gold-l);font-weight:700;color:var(--maroon)}
+    .mxt tfoot td:first-child{background:var(--gold-l)}
+    .mxleg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:4px 16px;font-size:12px;color:#4a3f41;line-height:1.75;margin-top:12px}
+    .mxleg b{color:var(--maroon)}
+    @media print{
+      .side,.topbar,.navov{display:none!important}
+      body{padding-right:0!important}
+    }
 </style>
 </head>
 <body>
@@ -276,25 +357,39 @@
 </div>
 <div id="toast" class="toast hidden"></div>
 
-<header>
-  <img class="hlogo logo" alt="">
-  <h1 id="title">مدرسة هوس ايروف للشمامسة</h1>
-  <p>نظام تسجيل الحضور</p>
-  <div class="chips">
-    <span class="chip">الفصل الدراسي: <b id="semChip">-</b></span>
-    <span class="chip">حضور اليوم: <b id="countChip">0</b></span>
-    <span class="chip hidden" id="queueChip">⏳ <b id="queueNum">0</b> بانتظار الرفع</span>
-    <span class="chip ltr" id="userChip">-</span>
-    <span class="chip btnchip" id="refreshChip" style="background:#c9a24b;font-weight:700">🔄 تحديث</span>
-    <span class="chip btnchip" id="reportChip" style="background:#c9a24b;font-weight:700">📊 التقرير</span>
-    <span class="chip btnchip hidden" id="followChip" style="background:#c9a24b;font-weight:700">📈 المتابعة</span>
-    <span class="chip btnchip hidden" id="statsChip" style="background:#c9a24b;font-weight:700">📊 الإحصائيات</span>
-    <span class="chip btnchip hidden" id="adminChip" style="background:#c9a24b;font-weight:700">⚙ الإعدادات</span>
-    <span class="chip btnchip hidden" id="confChip" style="background:#c9a24b;font-weight:700">🎉 المؤتمر</span>
-    <span class="chip btnchip" id="pinChip" style="background:rgba(255,255,255,.14)">🔑 الرقم السري</span>
-    <span class="chip btnchip" id="logoutChip" style="background:rgba(255,255,255,.14)">تغيير الحساب ⎋</span>
+<div id="navOv" class="navov"></div>
+<aside id="side" class="side" aria-label="القائمة الرئيسية">
+  <div class="sb-brand">
+    <img class="hlogo logo" alt="">
+    <h1 id="title">مدرسة هوس ايروف للشمامسة</h1>
+    <p>نظام تسجيل الحضور</p>
   </div>
-</header>
+  <div class="sb-user" id="userChip">-</div>
+  <nav class="sb-nav">
+    <div class="sb-grp">الحضور</div>
+    <button type="button" class="nv" id="homeChip"><i>📷</i><span>تسجيل الحضور</span></button>
+    <button type="button" class="nv" id="reportChip"><i>📊</i><span>التقرير</span></button>
+    <div class="sb-grp hidden" id="grpAdmin">الإدارة</div>
+    <button type="button" class="nv hidden" id="followChip"><i>📈</i><span>المتابعة</span></button>
+    <button type="button" class="nv hidden" id="statsChip"><i>🧮</i><span>الإحصائيات</span></button>
+    <button type="button" class="nv hidden" id="confChip"><i>🎉</i><span>المؤتمر</span></button>
+    <button type="button" class="nv hidden" id="adminChip"><i>⚙️</i><span>الإعدادات</span></button>
+    <button type="button" class="nv hidden" id="mxChip"><i>🔐</i><span>صلاحيات المستخدمين</span></button>
+    <div class="sb-grp">الحساب</div>
+    <button type="button" class="nv act" id="refreshChip"><i>🔄</i><span>تحديث</span></button>
+    <button type="button" class="nv act" id="pinChip"><i>🔑</i><span>الرقم السري</span></button>
+    <button type="button" class="nv act" id="logoutChip"><i>⎋</i><span>تغيير الحساب</span></button>
+  </nav>
+</aside>
+<div class="topbar" id="topbar">
+  <button type="button" class="tb-menu" id="menuBtn" aria-label="القائمة" aria-controls="side">☰</button>
+  <div class="tb-title" id="pageTitle">تسجيل الحضور</div>
+  <div class="tb-chips">
+    <span class="chip">🎓 <span class="lbl">الفصل الدراسي: </span><b id="semChip">-</b></span>
+    <span class="chip">✔ <span class="lbl">حضور اليوم: </span><b id="countChip">0</b></span>
+    <span class="chip hidden" id="queueChip">⏳ <b id="queueNum">0</b><span class="lbl"> بانتظار الرفع</span></span>
+  </div>
+</div>
 
 <div id="alrBar" class="alrbar hidden" role="alert"><div id="alrTx"></div></div>
 <div id="dupBar" class="dupbar warn hidden" role="alert"><div class="tx" id="dupTx"></div><button class="x hidden" id="dupX" title="إغلاق">✕</button></div>
@@ -304,6 +399,7 @@
   <div id="closedCard" class="card hidden"><h2>⛔ التسجيل متوقف</h2><div id="closedMsg" class="msg warn"></div></div>
 
   <div id="scanWrap">
+<div class="col-a">
     <section class="card">
       <h2>📷 مسح QR</h2>
       <div id="readerWrap">
@@ -325,7 +421,8 @@
       <input type="text" id="search" placeholder="MK12345678 أو اكتب الاسم" autocomplete="off">
       <div id="results"></div>
     </section>
-
+</div>
+<div class="col-b">
     <section class="card hidden" id="studentCard">
       <div class="person">
         <div class="avatar" id="avatar"></div>
@@ -369,9 +466,10 @@
       <h2>سجلات اليوم من حسابك (<b id="mineCount">0</b>)</h2>
       <div class="log" id="log"></div>
     </section>
+</div>
   </div>
 
-  <div class="hint" style="text-align:center;margin-top:14px">الإصدار 5.0 · <a href="#" id="hardLink" style="color:var(--maroon)">🧹 مسح كاش الصفحة وإعادة التحميل</a></div>
+  <div class="hint" style="text-align:center;margin-top:14px">الإصدار 5.1 · <a href="#" id="hardLink" style="color:var(--maroon)">🧹 مسح كاش الصفحة وإعادة التحميل</a></div>
   <div class="hint" id="srvInfo" style="text-align:center;padding-top:0;direction:ltr"></div>
 </main>
 
@@ -609,8 +707,11 @@
     </div>
     <div id="adminMsg" class="msg hidden"></div>
   </section>
+  <nav class="stnav" id="admNav">
+    <a href="#setCard" data-c="setCard">الإعدادات العامة</a><a href="#holCard" data-c="holCard">الإجازات</a><a href="#usrCard" data-c="usrCard">المستخدمون</a><a href="#mxCard" data-c="mxCard">🔐 الصلاحيات</a><a href="#imgCard" data-c="imgCard">فحص الصور</a>
+  </nav>
 
-  <section class="card">
+  <section class="card" id="setCard">
     <h2>الإعدادات العامة</h2>
     <div class="hint" style="padding-top:0;line-height:1.8">
       <b>Auto Open</b>: ON = التسجيل يتقفل تلقائيًا لغير الأدمن خارج <b>Open Days</b> (مثل Wed,Thu,Fri) ومن <b>Open From</b> إلى <b>Open To</b> (مثل 16:00 و 23:00).<br>
@@ -637,14 +738,22 @@
     <div class="tblwrap" style="max-height:320px"><table class="cttbl" id="holTbl"></table></div>
   </section>
 
-  <section class="card">
+  <section class="card" id="usrCard">
     <h2>المستخدمون المصرح لهم</h2>
     <div id="userRows"></div>
     <button class="btn alt" id="addUser">+ إضافة مستخدم</button>
     <div class="hint">لحذف صف: امسح بياناته كلها ثم احفظ. يجب أن يبقى أدمن واحد نشط على الأقل. كل مستخدم يُنشئ رقمه السري بنفسه أول دخول (مشفر ولا يظهر لأحد). لو نسيه: علّم «مسح» واحفظ، وهيُطلب منه إنشاء رقم جديد.</div>
   </section>
 
-  <section class="card">
+  <section class="card" id="mxCard">
+    <h2>🔐 مصفوفة الصلاحيات (Admin Matrix)</h2>
+    <div class="hint" style="padding-top:0;line-height:1.9">كل صف = مستخدم، وكل عمود = صلاحية، و ✔ = مسموح له. <b>«مخصص»</b> = صلاحياته غير الافتراضية للدور. تسجيل الحضور والتقرير اليومي والتراجع وتغيير الرقم السري متاحين لأي مستخدم نشط. الـ Super Admin عنده كل الصلاحيات دائمًا. التغييرات بتتحفظ بزر «💾 حفظ كل التعديلات» أسفل الصفحة.</div>
+    <div id="mxNote" class="msg warn hidden"></div>
+    <div class="mxwrap" id="mxBox"></div>
+    <div class="mxleg" id="mxLeg"></div>
+  </section>
+
+  <section class="card" id="imgCard">
     <h2>🖼 فحص صور الطلاب</h2>
     <input type="text" id="imgTestCode" class="ltr" placeholder="MK12345678" autocomplete="off" autocapitalize="characters">
     <button class="btn alt" id="imgTestBtn" style="margin-top:8px">تتبع صورة هذا الطالب</button>
@@ -664,7 +773,7 @@
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
   var API_URL = (window.API_URL || '').trim();
-  var NEED_SERVER = '5.0';                           // أقل نسخة خادم تعمل مع هذه الصفحة (3.9 = تنبيه التكرار + حذفه للأدمن)
+  var NEED_SERVER = '5.1';                           // أقل نسخة خادم تعمل مع هذه الصفحة (3.9 = تنبيه التكرار + حذفه للأدمن)
   function urlTag() { var m = API_URL.match(/\/s\/([^\/]+)\/exec/); var id = m ? m[1] : API_URL; return id.length > 14 ? id.slice(0, 6) + '…' + id.slice(-8) : id; }
   function verLess(a, b) {
     var x = String(a || '0').split('.').map(Number), y = String(b || '0').split('.').map(Number);
@@ -687,7 +796,7 @@
   var D = { version: '', semester: '', semName: '', title: '', students: [], map: {}, search: [] };
   var ATT = {};                 // أكواد حضرت اليوم (من كل المستخدمين)
   var MINE = [];                // [[code, name, time]] ما سجّله هذا المستخدم اليوم من هذه الصفحة (الإيميل + web app)
-  var S = { current: null, scanning: false, paused: false, busy: false, sending: false, lastBad: 0, last: { code: '', t: 0 }, isAdmin: false, isSuper: false, roleKnown: false, cardCode: '', refreshing: false };
+  var S = { perms: {}, adminAt: '', adminWasOpen: false, current: null, scanning: false, paused: false, busy: false, sending: false, lastBad: 0, last: { code: '', t: 0 }, isAdmin: false, isSuper: false, roleKnown: false, cardCode: '', refreshing: false };
   var ITEMS = [];               // عناصر الحفظ (pending / sending / ok / dup / err)
   var qr = null, retryTimer = null;
 
@@ -822,11 +931,15 @@
   function renderHeader() {
     $('title').textContent = D.title || 'مدرسة هوس ايروف للشمامسة';
     $('semChip').textContent = D.semName || D.semester || '-';
-    $('userChip').textContent = AUTH.email + (S.roleKnown ? (S.isSuper ? ' · سوبر أدمن' : S.isAdmin ? ' · أدمن' : ' · مستخدم') : '');
-    show($('adminChip'), S.isAdmin);
-    show($('followChip'), S.isAdmin);
-    show($('statsChip'), S.isSuper);
-    show($('confChip'), S.isAdmin);
+    var roleTxt = S.roleKnown ? (S.isSuper ? 'سوبر أدمن' : S.isAdmin ? 'أدمن' : 'مستخدم') : '';
+    $('userChip').innerHTML = '<span>' + esc(AUTH.email) + '</span>' + (roleTxt ? '<small>' + roleTxt + '</small>' : '');
+    var cAdm = can('settings') || can('users');
+    show($('adminChip'), cAdm);
+    show($('followChip'), can('follow'));
+    show($('statsChip'), can('stats'));
+    show($('confChip'), can('conf'));
+    show($('mxChip'), can('users'));
+    show($('grpAdmin'), cAdm || can('follow') || can('stats') || can('conf'));
   }
   function setCount(n) { $('countChip').textContent = n; }
   function updateQueueChip() {
@@ -865,7 +978,8 @@
       saveAuth();
       S.isAdmin = !!r.isAdmin;
       S.isSuper = !!r.isSuper;
-      if (S.isSuper && !S.alrChecked) { S.alrChecked = true; setTimeout(checkAlerts, 1500); }
+      S.perms = r.perms || permsFallback(r);
+      if (can('stats') && !S.alrChecked) { S.alrChecked = true; setTimeout(checkAlerts, 1500); }
       S.roleKnown = (r.isAdmin !== undefined);
       setSrvInfo(r.ver);
       D.title = r.title; D.semester = r.semester; D.semName = r.semesterName || r.semester;
@@ -917,7 +1031,7 @@
     var removed = cleanup && cleanup.removed ? cleanup.removed : [];
     if (cleanup && cleanup.busy) toast('النظام مشغول، لم يتم حذف التكرار. اضغط تحديث مرة أخرى.', 'err');
     if (!left && !removed.length) { hideBar(); return; }
-    if (S.isAdmin) {
+    if (can('follow_edit')) {
       var rn = removed.map(function (x) { return x.name || x.code; });
       var delTxt = removed.length ? ('✔ تم حذف ' + removed.length + ' صف مكرر (' + rn.slice(0, 5).join('، ') + (rn.length > 5 ? ' ...' : '') + ') واحتُفظ بصف AppSheet.') : '';
       if (left) {
@@ -936,9 +1050,9 @@
   function doRefresh() {
     if (!AUTH.email || S.refreshing) return;
     S.refreshing = true;
-    var chip = $('refreshChip'); chip.textContent = '⏳ جاري التحديث...';
+    var chip = $('refreshChip'); navText(chip, '⏳', 'جاري التحديث...');
     api('refresh').then(function (r) {
-      S.refreshing = false; chip.textContent = '🔄 تحديث';
+      S.refreshing = false; navText(chip, '🔄', 'تحديث');
       if (!r || !r.ok) {
         if (r && AUTH_CODES.indexOf(r.code) > -1) { showLogin(r.message, r.code); return; }
         if (r && r.code === 'BAD_ACTION') { toast('الخادم لا يدعم التحديث بعد (نسخته ' + (r.ver || 'قديمة') + '). الصق Code.gs الجديد وانشر New version.' + srvNote(), 'err'); return; }
@@ -952,7 +1066,7 @@
       toast('✔ تم التحديث من الشيت (آخر ' + r.limit + ' سجل) · سجلاتك اليوم: ' + MINE.length + ' · إجمالي حضور اليوم: ' + r.todayCount + (r.cleanup && r.cleanup.removed && r.cleanup.removed.length ? ' · حُذف ' + r.cleanup.removed.length + ' مكرر' : ''), 'ok');
       if (!$('reportView').classList.contains('hidden')) loadReport();
       processQueue();
-    }).catch(function (e) { S.refreshing = false; chip.textContent = '🔄 تحديث'; toast(errText(e), 'err'); });
+    }).catch(function (e) { S.refreshing = false; navText(chip, '🔄', 'تحديث'); toast(errText(e), 'err'); });
   }
   $('refreshChip').addEventListener('click', doRefresh);
 
@@ -1381,7 +1495,7 @@
   function openReport() {
     stopScan();
     show($('mainView'), false); show($('adminView'), false); show($('followView'), false); show($('statsView'), false); show($('confView'), false); show($('reportView'), true);
-    show($('repFilter'), S.isAdmin);
+    show($('repFilter'), can('report_all'));
     $('repMode').value = 'today'; syncRepMode();
     loadReport();
   }
@@ -1395,7 +1509,7 @@
 
   function loadReport() {
     var opts = { mode: 'today' };
-    if (S.isAdmin) {
+    if (can('report_all')) {
       opts.mode = $('repMode').value;
       if (opts.mode === 'day' || opts.mode === 'range') {
         opts.from = $('repFrom').value;
@@ -1413,7 +1527,7 @@
       }
       repMsg('', '');
       REP = r; REPOPTS = opts;
-      show($('repTools'), true); show($('repExport'), S.isAdmin);
+      show($('repTools'), true); show($('repExport'), can('report_all'));
       buildFilters(); renderReport();
     }).catch(function (e) { b.disabled = false; repMsg('err', errText(e)); });
   }
@@ -1447,7 +1561,7 @@
       : r.mode === 'day' ? ('يوم ' + fmtDate(r.from))
       : r.mode === 'range' ? ('من ' + fmtDate(r.from) + ' إلى ' + fmtDate(r.to))
       : 'كل الأيام';
-    $('repSub').textContent = 'الفصل الدراسي: ' + (r.semesterName || r.semester) + ' · ' + title + (S.isAdmin ? '' : ' · (اليوم الحالي فقط)')
+    $('repSub').textContent = 'الفصل الدراسي: ' + (r.semesterName || r.semester) + ' · ' + title + (can('report_all') ? '' : ' · (اليوم الحالي فقط)')
       + (filtered ? ' · تصفية: ' + [fm && ('الموديول ' + fm), fc && ('الفصل ' + fc)].filter(Boolean).join(' / ') : '');
 
     // الموديولات بعد التصفية (مع إعادة حساب أعداد الموديول عند تصفية الفصل)
@@ -1625,6 +1739,7 @@
     var t1 = mk('div', { className: 'two' }); t1.appendChild(field('الاسم', nm)); t1.appendChild(field('الرقم السري (يُنشئه المستخدم)', pn));
     var t2 = mk('div', { className: 'two' }); t2.appendChild(field('الصلاحية', rl)); t2.appendChild(chk);
     row.appendChild(t1); row.appendChild(t2);
+    row._perms = Array.isArray(u[5]) ? u[5] : null;          // صلاحيات مخصصة (null = حسب الدور)
     $('userRows').appendChild(row);
   }
 
@@ -1633,19 +1748,31 @@
     show($('mainView'), false); show($('reportView'), false); show($('followView'), false); show($('statsView'), false); show($('confView'), false); show($('adminView'), true);
     adminMsg('warn', 'جاري تحميل الإعدادات...');
     api('adminGet').then(function (r) {
-      if (!r || !r.ok) { adminMsg('err', r ? r.message : 'خطأ'); return; }
+      if (!r || !r.ok) {
+        if (r && AUTH_CODES.indexOf(r.code) > -1) { goHome(); showLogin(r.message, r.code); return; }
+        adminMsg('err', apiErr(r)); return;
+      }
+      ADM.cs = !!r.settings; ADM.cu = !!r.users;
+      MX.features = r.features || []; MX.canEdit = !!r.canMatrix;
       $('setRows').innerHTML = ''; $('userRows').innerHTML = '';
-      r.settings.forEach(function (s) { addSetRow(s[0], s[1]); });
-      ADM_ANYSUPER = r.users.some(function (u) { return u[4] === 'Super Admin'; });
-      r.users.forEach(function (u) { addUserRow(u); });
+      (r.settings || []).forEach(function (s) { addSetRow(s[0], s[1]); });
+      ADM_ANYSUPER = (r.users || []).some(function (u) { return u[4] === 'Super Admin'; });
+      (r.users || []).forEach(function (u) { addUserRow(u); });
       renderClassTimes(r.classTimes || []);
-      loadHolidays();
+      ['setCard', 'holCard', 'imgCard'].forEach(function (id) { show($(id), ADM.cs); });
+      ['usrCard', 'mxCard'].forEach(function (id) { show($(id), ADM.cu); });
+      show($('adminRefresh'), ADM.cs);
+      [].forEach.call(document.querySelectorAll('#admNav a'), function (a) { show(a, !$(a.getAttribute('data-c')).classList.contains('hidden')); });
+      if (ADM.cs) loadHolidays();
+      renderMatrix();
       adminMsg('', '');
+      if (S.adminAt === 'mx') setTimeout(function () { gotoCard('mxCard'); }, 60);
     }).catch(function (e) { adminMsg('err', errText(e)); });
   }
-  function closeAdmin() { show($('adminView'), false); show($('mainView'), true); refreshInit(D.version, true); }
+  function closeAdmin() { show($('adminView'), false); show($('mainView'), true); }   // تحديث الجلسة بيتم تلقائيًا عند مغادرة الإعدادات (markNav)
 
-  $('adminChip').addEventListener('click', openAdmin);
+  $('adminChip').addEventListener('click', function () { S.adminAt = ''; openAdmin(); });
+  $('mxChip').addEventListener('click', function () { S.adminAt = 'mx'; openAdmin(); });
   $('adminBack').addEventListener('click', closeAdmin);
   $('addSet').addEventListener('click', function () { addSetRow('', ''); });
   $('addUser').addEventListener('click', function () { addUserRow(); });
@@ -1655,12 +1782,12 @@
       return [r.querySelector('.k').value.trim(), r.querySelector('.v').value];
     });
     var users = [].map.call(document.querySelectorAll('#userRows .usr'), function (r) {
-      return [r.querySelector('.e').value, r.querySelector('.n').value, r.querySelector('.a').checked, r.querySelector('.p').checked ? 'reset' : 'keep', r.querySelector('.r').value];
+      return [r.querySelector('.e').value, r.querySelector('.n').value, r.querySelector('.a').checked, r.querySelector('.p').checked ? 'reset' : 'keep', r.querySelector('.r').value, Array.isArray(r._perms) ? r._perms : 'default'];
     });
     var b = $('adminSave'); b.disabled = true; b.innerHTML = 'جاري الحفظ<span class="spin"></span>';
-    api('adminSave', { payload: { settings: settings, users: users } }).then(function (r) {
+    api('adminSave', { payload: { settings: ADM.cs ? settings : null, users: ADM.cu ? users : null } }).then(function (r) {
       b.disabled = false; b.textContent = '💾 حفظ كل التعديلات';
-      if (!r || !r.ok) { adminMsg('err', r ? r.message : 'خطأ'); window.scrollTo(0, 0); return; }
+      if (!r || !r.ok) { adminMsg('err', apiErr(r)); window.scrollTo(0, 0); return; }
       adminMsg('ok', r.message + ' يتم تطبيقها فورًا.'); window.scrollTo(0, 0);
     }).catch(function (e) { b.disabled = false; b.textContent = '💾 حفظ كل التعديلات'; adminMsg('err', errText(e)); });
   });
@@ -1948,6 +2075,7 @@
       it.appendChild(left); it.appendChild(b); dl.appendChild(it);
     });
     box.appendChild(dl);
+    if (!can('follow_edit')) [].forEach.call(box.querySelectorAll('.row, .mini.green, .mini.red'), function (x) { x.remove(); });   // بدون صلاحية «تعديل الحضور»: عرض فقط
   }
   function attAdd(code, date) {
     if (!confirm('تسجيل حضور ' + (PF ? PF.name : code) + ' يوم ' + dayName(date) + ' ' + fmtDate(date) + '؟')) return;
@@ -2344,8 +2472,8 @@
         '<div class="tx">' + eb(a.text || '') + '</div>' + (a.rows && a.rows.length ? '<div class="rw">' + eb('صفوف شيت Attendance: ' + a.rows.join('، ')) + '</div>' : '');
       if (a.fix) {
         h += '<div class="act">';
-        if (a.fix.kind === 'holiday') h += '<button class="mini" type="button" data-afix="' + i + '">🗓 سجّلها إجازة (' + eb(a.fix.scope) + ')</button>';
-        if (a.fix.kind === 'dups') h += '<button class="mini" type="button" data-afix="' + i + '">🧹 احذف الصفوف المكررة</button>';
+        if (a.fix.kind === 'holiday' && can('settings')) h += '<button class="mini" type="button" data-afix="' + i + '">🗓 سجّلها إجازة (' + eb(a.fix.scope) + ')</button>';
+        if (a.fix.kind === 'dups' && can('follow_edit')) h += '<button class="mini" type="button" data-afix="' + i + '">🧹 احذف الصفوف المكررة</button>';
         h += '</div>';
       }
       h += '</div>';
@@ -2373,7 +2501,7 @@
   }
   function setAlertBadge(n) {
     var c = $('statsChip'); if (!c) return;
-    c.innerHTML = '📊 الإحصائيات' + (n ? '<span class="badge">' + n + '</span>' : '');
+    c.innerHTML = '<i>🧮</i><span>الإحصائيات</span>' + (n ? '<span class="badge">' + n + '</span>' : '');
     var bar = $('alrBar');
     if (bar && !n) show(bar, false);
   }
@@ -2790,6 +2918,7 @@
   }
   function cnfRender() {
     var c = CNF.conf, act = CNF.list.filter(function (b) { return b.status !== 'ملغي'; });
+    show($('cnfAdd'), can('conf_edit'));
     $('cnfTitle').textContent = '🎉 ' + (c.name || 'حجز المؤتمر');
     $('cnfSub').textContent = bd('السعر ' + cnfN(c.price) + ' جنيه · الأقساط: ' + c.inst.map(cnfN).join(' + ') + ' · الحجز بيتسجل من الأدمن، والخدام (من غير كود) يتحجزوا برضه.');
     var n = { none: 0, part: 0, full: 0 }, due = 0, byType = {}, collectedAll = 0, collectedCancel = 0;
@@ -2844,11 +2973,13 @@
     card.appendChild(money);
     var acts = el('div', 'acts');
     function btn(cls, txt, fn) { var x = el('button', 'mini ' + cls, txt); x.type = 'button'; x.addEventListener('click', fn); acts.appendChild(x); return x; }
-    if (b.status !== 'ملغي') btn('gold', '💰 دفعة', function () { cnfPayOpen(b); });
+    if (b.status !== 'ملغي' && can('conf_edit')) btn('gold', '💰 دفعة', function () { cnfPayOpen(b); });
     btn('', '🧾 الدفعات (' + b.pays.length + ')', function () { CNF.open[b.id] = !CNF.open[b.id]; cnfRenderList(); });
-    btn('', '✏ تعديل', function () { cnfFormOpen(b); });
-    if (b.status !== 'ملغي') btn('red', '✖ إلغاء الحجز', function () { cnfSetStatus(b, 'ملغي'); });
-    else btn('green', '↩ إعادة تفعيل', function () { cnfSetStatus(b, 'محجوز'); });
+    if (can('conf_edit')) btn('', '✏ تعديل', function () { cnfFormOpen(b); });
+    if (can('conf_edit')) {
+      if (b.status !== 'ملغي') btn('red', '✖ إلغاء الحجز', function () { cnfSetStatus(b, 'ملغي'); });
+      else btn('green', '↩ إعادة تفعيل', function () { cnfSetStatus(b, 'محجوز'); });
+    }
     card.appendChild(acts);
     if (CNF.open[b.id]) {
       var pays = el('div', 'pays');
@@ -2860,7 +2991,7 @@
         tx.appendChild(document.createTextNode(' · ' + fd(p.date)));
         var sm = el('small', '', (p.by ? ' · ' + p.by : '') + (p.notes ? ' · ' + p.notes : '') + (p.void ? ' · ملغاة بواسطة ' + p.vBy : '')); tx.appendChild(sm);
         row.appendChild(tx);
-        if (!p.void) { var x = el('button', 'mini red', 'إلغاء'); x.type = 'button'; x.addEventListener('click', function () { cnfPayVoid(p); }); row.appendChild(x); }
+        if (!p.void && can('conf_edit')) { var x = el('button', 'mini red', 'إلغاء'); x.type = 'button'; x.addEventListener('click', function () { cnfPayVoid(p); }); row.appendChild(x); }
         pays.appendChild(row);
       });
       card.appendChild(pays);
@@ -3011,6 +3142,137 @@
     }
     if (!n) box.appendChild(el('div', 'hint', 'لا توجد نتائج. لو الطالب جديد اكتب اسمه يدوي (من غير كود).'));
   });
+  /* ================= v5.1: القائمة الجانبية + مصفوفة الصلاحيات + أقسام قابلة للطي ================= */
+  function can(k) { return !!(S.perms && S.perms[k]); }
+  function navText(e, icon, text) { e.innerHTML = '<i>' + icon + '</i><span>' + text + '</span>'; }
+  function permsFallback(r) {                       // لو الخادم قديم ومبيرجعش perms: نفس الصلاحيات الافتراضية للدور
+    var o = {};
+    if (r.isSuper) ['report_all', 'follow', 'follow_edit', 'stats', 'settings', 'users', 'conf', 'conf_edit'].forEach(function (k) { o[k] = true; });
+    else if (r.isAdmin) ['report_all', 'follow', 'follow_edit', 'settings', 'users', 'conf', 'conf_edit'].forEach(function (k) { o[k] = true; });
+    return o;
+  }
+  var NAV_VIEWS = [['reportView', 'reportChip', 'التقرير'], ['followView', 'followChip', 'المتابعة'], ['statsView', 'statsChip', 'الإحصائيات'],
+                   ['confView', 'confChip', 'المؤتمر'], ['adminView', 'adminChip', 'الإعدادات'], ['mainView', 'homeChip', 'تسجيل الحضور']];
+  var NAV_IDS = ['homeChip', 'reportChip', 'followChip', 'statsChip', 'confChip', 'adminChip', 'mxChip'];
+  function sideOpen(on) { $('side').classList.toggle('open', !!on); $('navOv').classList.toggle('show', !!on); }
+  $('menuBtn').addEventListener('click', function () { sideOpen(!$('side').classList.contains('open')); });
+  $('navOv').addEventListener('click', function () { sideOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sideOpen(false); });
+  [].forEach.call(document.querySelectorAll('.nv'), function (b) { b.addEventListener('click', function () { sideOpen(false); }); });
+  function goHome() {
+    ['reportView', 'followView', 'statsView', 'confView', 'adminView'].forEach(function (id) { show($(id), false); });
+    show($('mainView'), true); window.scrollTo(0, 0);
+  }
+  $('homeChip').addEventListener('click', goHome);
+  function markNav() {
+    var cur = null;
+    NAV_VIEWS.forEach(function (v) { if (!cur && !$(v[0]).classList.contains('hidden')) cur = v; });
+    var id = cur ? cur[1] : 'homeChip', title = cur ? cur[2] : 'تسجيل الحضور';
+    if (cur && cur[0] === 'adminView' && S.adminAt === 'mx') { id = 'mxChip'; title = 'صلاحيات المستخدمين'; }
+    NAV_IDS.forEach(function (n) { $(n).classList.toggle('on', n === id); });
+    $('pageTitle').textContent = title;
+    var adminOpen = !$('adminView').classList.contains('hidden');
+    if (S.adminWasOpen && !adminOpen) refreshInit(D.version, true);          // رجوع من الإعدادات: حدّث بيانات الجلسة (زي ما كان بيحصل مع «رجوع»)
+    S.adminWasOpen = adminOpen;
+  }
+  (function () {
+    var mo = new MutationObserver(markNav);
+    NAV_VIEWS.forEach(function (v) { mo.observe($(v[0]), { attributes: true, attributeFilter: ['class'] }); });
+    markNav();
+  })();
+  /* ---------- أقسام قابلة للطي (الإعدادات + المتابعة) ---------- */
+  var COLL = {}; try { COLL = JSON.parse(localStorage.getItem('ui_coll') || '{}'); } catch (e) {}
+  function makeColl(card, closedDefault) {
+    var h = null, i;
+    for (i = 0; i < card.children.length; i++) if (card.children[i].tagName === 'H2') { h = card.children[i]; break; }
+    if (!h || card.getAttribute('data-coll')) return;
+    card.setAttribute('data-coll', '1');
+    var body = document.createElement('div'); body.className = 'collb';
+    while (h.nextSibling) body.appendChild(h.nextSibling);
+    card.appendChild(body);
+    h.classList.add('collh'); h.setAttribute('role', 'button'); h.tabIndex = 0;
+    var key = card.id || ('f:' + h.textContent.trim().slice(0, 30)), closed = (key in COLL) ? !!COLL[key] : !!closedDefault;
+    card.classList.toggle('collapsed', closed);
+    function tog() { var c = card.classList.toggle('collapsed'); COLL[key] = c ? 1 : 0; try { localStorage.setItem('ui_coll', JSON.stringify(COLL)); } catch (e) {} }
+    h.addEventListener('click', tog);
+    h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+  }
+  [].forEach.call(document.querySelectorAll('#adminView > .card, #followView > .card'), function (c) { makeColl(c, c.id === 'imgCard'); });
+  function gotoCard(id) {
+    var c = $(id); if (!c || c.classList.contains('hidden')) return;
+    c.classList.remove('collapsed');
+    c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  [].forEach.call(document.querySelectorAll('#admNav a'), function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); gotoCard(this.getAttribute('data-c')); });
+  });
+  /* ---------- 🔐 مصفوفة الصلاحيات ---------- */
+  var MX = { features: [], canEdit: false, rows: [] }, ADM = { cs: false, cu: false };
+  var MX_PRESETS = { def: null, conf: ['conf', 'conf_edit'], follow: ['report_all', 'follow'], none: [] };
+  function mxKeys() { return MX.features.map(function (f) { return f.k; }); }
+  function mxNorm(list) {
+    var s = {}; (list || []).forEach(function (k) { s[k] = 1; });
+    if (s.conf_edit) s.conf = 1; if (s.follow_edit) s.follow = 1;
+    return mxKeys().filter(function (k) { return s[k]; });
+  }
+  function mxDef(role) { return MX.features.filter(function (f) { return f.def.indexOf(role) > -1; }).map(function (f) { return f.k; }); }
+  function mxSame(a, b) { return a.length === b.length && a.every(function (k) { return b.indexOf(k) > -1; }); }
+  function mxRole(row) { return row.querySelector('.r').value; }
+  function mxEff(row) { return mxRole(row) === 'Super Admin' ? mxKeys() : mxNorm(row._perms || mxDef(mxRole(row))); }
+  function mxSet(row, list) { var n = mxNorm(list); row._perms = mxSame(n, mxNorm(mxDef(mxRole(row)))) ? null : n; }
+  var mxT = null;
+  function mxSchedule() { clearTimeout(mxT); mxT = setTimeout(renderMatrix, 120); }
+  function renderMatrix() {
+    var box = $('mxBox'); if (!box) return;
+    var sl = box.scrollLeft;
+    MX.rows = [].slice.call(document.querySelectorAll('#userRows .usr'));
+    var F = MX.features;
+    show($('mxNote'), !MX.canEdit);
+    $('mxNote').textContent = MX.canEdit ? '' : 'الجدول للعرض فقط: تعديل الصلاحيات للـ Super Admin بس.';
+    var h = '<table class="mxt"><thead><tr><th>المستخدم</th>' +
+      F.map(function (f) { return '<th title="' + esc(f.d) + '"><i>' + f.i + '</i>' + esc(f.l) + '</th>'; }).join('') + (MX.canEdit ? '<th>إجراء سريع</th>' : '') + '</tr></thead><tbody>';
+    var cnt = {}; F.forEach(function (f) { cnt[f.k] = 0; });
+    var shown = 0;
+    MX.rows.forEach(function (row, ri) {
+      var em = row.querySelector('.e').value.trim(), nm = row.querySelector('.n').value.trim();
+      if (!em && !nm) return;
+      shown++;
+      var role = mxRole(row), isS = role === 'Super Admin', act = row.querySelector('.a').checked;
+      if (row._perms && mxSame(mxNorm(row._perms), mxNorm(mxDef(role)))) row._perms = null;
+      var eff = mxEff(row), lock = !MX.canEdit || isS;
+      h += '<tr class="' + (act ? '' : 'off') + '"><td class="mu"><b>' + esc(nm || em) + '</b><small>' + esc(em) + '</small>' +
+        '<span class="tg ' + (isS ? 's' : role === 'Admin' ? 'a' : '') + '">' + (isS ? 'Super Admin' : role) + '</span>' +
+        (row._perms ? '<span class="tg c">مخصص</span>' : '') + (act ? '' : '<span class="tg x">غير نشط</span>') + '</td>';
+      F.forEach(function (f) {
+        var on = eff.indexOf(f.k) > -1; if (on && act) cnt[f.k]++;
+        h += '<td class="' + (on ? 'on' : '') + (isS ? ' lk' : '') + '"><input type="checkbox" data-r="' + ri + '" data-k="' + f.k + '"' + (on ? ' checked' : '') + (lock ? ' disabled' : '') + ' aria-label="' + esc((nm || em) + ' — ' + f.l) + '"></td>';
+      });
+      if (MX.canEdit) h += '<td>' + (isS ? '—' : '<select data-p="' + ri + '"><option value="">قالب…</option><option value="def">الافتراضي للدور</option><option value="conf">مدير مؤتمر 🎉</option><option value="follow">متابِع 📈</option><option value="none">بدون صلاحيات</option></select>') + '</td>';
+      h += '</tr>';
+    });
+    if (!shown) h += '<tr><td colspan="' + (F.length + 2) + '" style="text-align:center">مفيش مستخدمين.</td></tr>';
+    h += '</tbody><tfoot><tr><td>عدد اللي معاهم الصلاحية (النشطين)</td>' + F.map(function (f) { return '<td>' + cnt[f.k] + '</td>'; }).join('') + (MX.canEdit ? '<td></td>' : '') + '</tr></tfoot></table>';
+    box.innerHTML = h;
+    box.scrollLeft = sl;
+    $('mxLeg').innerHTML = F.map(function (f) { return '<div><b>' + f.i + ' ' + esc(f.l) + ':</b> ' + esc(f.d) + '</div>'; }).join('');
+  }
+  $('mxBox').addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('input[data-k]')) {
+      var row = MX.rows[Number(t.getAttribute('data-r'))]; if (!row) return;
+      var cur = mxEff(row), k = t.getAttribute('data-k'), i = cur.indexOf(k);
+      if (t.checked && i < 0) cur.push(k);
+      if (!t.checked && i > -1) { cur.splice(i, 1); if (k === 'conf') cur = cur.filter(function (x) { return x !== 'conf_edit'; }); if (k === 'follow') cur = cur.filter(function (x) { return x !== 'follow_edit'; }); }
+      mxSet(row, cur); renderMatrix();
+    } else if (t.matches && t.matches('select[data-p]')) {
+      var r2 = MX.rows[Number(t.getAttribute('data-p'))]; if (!r2 || !t.value) return;
+      var p = MX_PRESETS[t.value];
+      if (p === null) r2._perms = null; else mxSet(r2, p);
+      renderMatrix();
+    }
+  });
+  $('userRows').addEventListener('input', mxSchedule);
+  $('userRows').addEventListener('change', mxSchedule);
   /* ---------- boot ---------- */
   loadSaved();
   loadQueue(); loadMine(); updateQueueChip(); renderLog();      // الطابور وسجلات اليوم المحفوظة تُحمَّل فورًا قبل أي مسح جديد
